@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indonesia in Numbers — National Statistics Explorer</title>
+<meta name="description" content="Indonesia in Numbers: population, economy, provinces, geography and society — real BPS figures for 2024–2025, explored in one page.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+
+  <!-- Desktop sidebar navigation -->
+  <aside class="sidebar" aria-label="Site navigation">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">ID</span>
+      <span>
+        <span class="brand-name">Indonesia in Numbers</span><br>
+        <span class="brand-sub">National Statistics Explorer</span>
+      </span>
+    </div>
+    <nav class="nav" id="side-nav" aria-label="Views">
+      <a href="#/overview" data-view="overview">Overview</a>
+      <a href="#/people" data-view="people">People</a>
+      <a href="#/economy" data-view="economy">Economy</a>
+      <a href="#/provinces" data-view="provinces">Provinces</a>
+      <a href="#/geography" data-view="geography">Geography &amp; Society</a>
+    </nav>
+    <p class="sidebar-note">All figures are real published statistics for 2024–2025, sourced from BPS (Statistics Indonesia) and the World Bank. Figures are labelled with their source throughout.</p>
+  </aside>
+
+  <!-- Phone top bar -->
+  <header class="mobile-bar">
+    <span class="brand-mark" aria-hidden="true">ID</span>
+    <span class="brand-name">Indonesia in Numbers</span>
+  </header>
+
+  <main class="main" id="main">
+
+    <!-- ============ OVERVIEW ============ -->
+    <section class="view" id="view-overview" aria-label="Overview">
+      <div class="hero">
+        <p class="kicker">National statistics · Indonesia · 2025</p>
+        <h1>Indonesia in Numbers</h1>
+        <p>One page, five views, every figure real: the population, economy,
+        provinces, geography and society of the world's fourth most populous
+        country — 284 million people across 17,508 islands.</p>
+      </div>
+
+      <div class="tiles" id="overview-tiles" aria-label="Headline figures"></div>
+
+      <div class="section-head">
+        <h2>Population growth, 1960–2025</h2>
+        <p>Indonesia's population more than tripled in 65 years — but growth has
+        slowed to 0.8% a year as families have fewer children.</p>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <h3>Population (millions)</h3>
+          <div class="toggle" role="group" aria-label="Population chart type">
+            <button type="button" data-chart="pop" data-type="line" aria-pressed="true">Line</button>
+            <button type="button" data-chart="pop" data-type="bar" aria-pressed="false">Bars</button>
+          </div>
+        </div>
+        <div class="chart-wrap"><canvas class="chart" id="chart-pop" width="960" height="340" role="img" aria-label="Line chart of Indonesia's population from 87.8 million in 1960 to 284.4 million in 2025"></canvas></div>
+        <p class="source-note">Source: World Bank / BPS population series, 1960–2025.</p>
+      </div>
+
+      <div class="section-head"><h2>At a glance</h2></div>
+      <div class="highlights">
+        <div class="card highlight">
+          <div class="num">West Java</div>
+          <div class="lbl">Largest province</div>
+          <div class="sub"><b>48.3 million</b> people — about 1 in 6 Indonesians.</div>
+        </div>
+        <div class="card highlight">
+          <div class="num">Coal</div>
+          <div class="lbl">Top export</div>
+          <div class="sub"><b>12.6%</b> of the $265 billion exported in 2024.</div>
+        </div>
+        <div class="card highlight">
+          <div class="num">17,508</div>
+          <div class="lbl">Islands</div>
+          <div class="sub">The world's largest archipelago, spanning <b>3 time zones</b>.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PEOPLE ============ -->
+    <section class="view" id="view-people" aria-label="People" hidden>
+      <h1>People</h1>
+      <p class="lede">A young, urbanising nation: a median age of 30.4, 59% living in
+      cities, and 68.5% of the population of working age.</p>
+
+      <div class="tiles" id="people-tiles" aria-label="People figures"></div>
+
+      <div class="grid-2" style="margin-top:16px">
+        <div class="card">
+          <h3>Age structure, 2024</h3>
+          <div class="chart-wrap"><canvas class="chart" id="chart-age" width="480" height="300" role="img" aria-label="Bar chart of age structure: 0 to 14 years 24.6 percent, 15 to 64 years 68.5 percent, 65 plus years 6.9 percent"></canvas></div>
+          <p class="source-note">Source: BPS, 2024.</p>
+        </div>
+        <div class="card">
+          <h3>Religion, 2024</h3>
+          <div class="chart-wrap"><canvas class="chart" id="chart-religion" width="480" height="300" role="img" aria-label="Donut chart of religion: Muslim 87.1 percent, Protestant 7.4 percent, Catholic 2.9 percent, Hindu 1.7 percent, Buddhist 0.7 percent, other 0.2 percent"></canvas></div>
+          <p class="source-note">Source: BPS / Ministry of Religious Affairs, 2024.</p>
+        </div>
+      </div>
+
+      <div class="section-head"><h2>Population by island group</h2>
+        <p>Java holds more than half the nation on 7% of its land; the eastern
+        islands hold barely 4% of the people.</p>
+      </div>
+      <div class="card">
+        <div id="island-bars"></div>
+        <p class="source-note">Source: BPS mid-year provincial estimates, approx. Millions of people.</p>
+      </div>
+    </section>
+
+    <!-- ============ ECONOMY ============ -->
+    <section class="view" id="view-economy" aria-label="Economy" hidden>
+      <h1>Economy</h1>
+      <p class="lede">Southeast Asia's largest economy: $1.40 trillion of GDP in 2024,
+      growing 5.0% a year, with inflation back down to 2.6%.</p>
+
+      <div class="tiles" id="economy-tiles" aria-label="Economy figures"></div>
+
+      <div class="section-head"><h2>GDP trend, 2015–2025</h2></div>
+      <div class="card">
+        <div class="card-head">
+          <h3 id="gdp-chart-title">Nominal GDP (USD trillion)</h3>
+          <div style="display:flex; gap:8px; flex-wrap:wrap">
+            <div class="toggle" role="group" aria-label="GDP measure">
+              <button type="button" data-gdp="total" aria-pressed="true">GDP</button>
+              <button type="button" data-gdp="percapita" aria-pressed="false">Per capita</button>
+            </div>
+            <div class="toggle" role="group" aria-label="GDP chart type">
+              <button type="button" data-chart="gdp" data-type="line" aria-pressed="true">Line</button>
+              <button type="button" data-chart="gdp" data-type="bar" aria-pressed="false">Bars</button>
+            </div>
+          </div>
+        </div>
+        <div class="chart-wrap"><canvas class="chart" id="chart-gdp" width="960" height="340" role="img" aria-label="Chart of Indonesia's GDP from 0.86 trillion dollars in 2015 to 1.40 trillion in 2024"></canvas></div>
+        <p class="source-note">Source: BPS / World Bank, nominal USD. 2025 is an estimate.</p>
+      </div>
+
+      <div class="grid-2" style="margin-top:16px">
+        <div class="card">
+          <h3>GDP by sector, 2024 (approx.)</h3>
+          <div class="chart-wrap"><canvas class="chart" id="chart-sectors" width="480" height="300" role="img" aria-label="Donut chart of GDP by sector: services 44 percent, industry 39 percent, agriculture 13 percent, other 4 percent"></canvas></div>
+          <div class="legend" id="sector-legend"></div>
+          <p class="source-note">Source: BPS, 2024. Shares rounded.</p>
+        </div>
+        <div class="card">
+          <h3>Trade, 2024</h3>
+          <p style="margin-top:0">Exports <b>$265B</b> · Imports <b>$235B</b> ·
+          surplus <b>$30B</b>.</p>
+          <h3 style="margin-top:16px">Top 5 export commodities</h3>
+          <div id="export-bars"></div>
+          <p class="source-note">Source: BPS trade statistics, 2024. Shares approx.</p>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:16px">
+        <div class="card">
+          <h3>Inflation, 2015–2025 (%)</h3>
+          <div class="chart-wrap"><canvas class="chart" id="chart-inflation" width="480" height="220" role="img" aria-label="Mini bar chart of inflation, peaking at 5.5 percent in 2022 and at 2.6 percent in 2025"></canvas></div>
+          <p class="source-note">Source: BPS, consumer price inflation.</p>
+        </div>
+        <div class="card">
+          <h3>Unemployment, 2015–2025 (%)</h3>
+          <div class="chart-wrap"><canvas class="chart" id="chart-unemployment" width="480" height="220" role="img" aria-label="Mini bar chart of unemployment, peaking at 7.1 percent in 2020 and at 4.9 percent in 2025"></canvas></div>
+          <p class="source-note">Source: BPS, open unemployment rate (Sakernas).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROVINCES ============ -->
+    <section class="view" id="view-provinces" aria-label="Provinces" hidden>
+      <h1>Provinces</h1>
+      <p class="lede">All 38 provinces, from West Java's 48.3 million people to North
+      Kalimantan's 0.7 million. Search, sort, or pick one to see its detail.</p>
+
+      <div class="card" style="margin-bottom:16px">
+        <div class="controls">
+          <div class="field">
+            <label for="province-select">Province detail</label>
+            <select id="province-select"></select>
+          </div>
+          <div class="field" style="flex:1; min-width:220px">
+            <label for="province-search">Search the table</label>
+            <input type="search" id="province-search" placeholder="Type a province or capital…" autocomplete="off">
+          </div>
+        </div>
+        <div class="detail card" id="province-detail" aria-live="polite"></div>
+      </div>
+
+      <div class="section-head"><h2>Top 10 provinces by population</h2></div>
+      <div class="card">
+        <div class="chart-wrap"><canvas class="chart" id="chart-top10" width="960" height="380" role="img" aria-label="Horizontal bar chart of the ten largest provinces, led by West Java at 48.3 million"></canvas></div>
+        <p class="source-note">Source: BPS mid-year estimates, millions.</p>
+      </div>
+
+      <div class="section-head"><h2>All 38 provinces</h2></div>
+      <div class="table-wrap">
+        <table id="province-table">
+          <caption>Provinces of Indonesia — click a column heading to sort</caption>
+          <thead>
+            <tr>
+              <th scope="col"><button type="button" data-sort="name">Province <span class="arrow" data-arrow="name"></span></button></th>
+              <th scope="col"><button type="button" data-sort="capital">Capital <span class="arrow" data-arrow="capital"></span></button></th>
+              <th scope="col" class="num"><button type="button" data-sort="population">Population (M) <span class="arrow" data-arrow="population"></span></button></th>
+              <th scope="col" class="num"><button type="button" data-sort="area">Area (km²) <span class="arrow" data-arrow="area"></span></button></th>
+              <th scope="col" class="num"><button type="button" data-sort="density">Density (/km²) <span class="arrow" data-arrow="density"></span></button></th>
+            </tr>
+          </thead>
+          <tbody id="province-tbody"></tbody>
+        </table>
+      </div>
+      <p class="count-line" id="province-count" aria-live="polite"></p>
+      <p class="source-note">Source: BPS mid-year estimates for population; official provincial areas. Density = population ÷ area.</p>
+    </section>
+
+    <!-- ============ GEOGRAPHY & SOCIETY ============ -->
+    <section class="view" id="view-geography" aria-label="Geography and Society" hidden>
+      <h1>Geography &amp; Society</h1>
+      <p class="lede">An archipelago of 17,508 islands straddling the equator — and a
+      society that speaks more than 700 languages under one official tongue.</p>
+
+      <div class="tiles" id="geo-tiles" aria-label="Geography figures"></div>
+
+      <div class="grid-2" style="margin-top:16px">
+        <div class="card">
+          <h3>Climate</h3>
+          <p style="margin-top:0">Tropical, hot and humid all year. Average
+          temperature <b>27&nbsp;°C</b>; average rainfall about
+          <b>2,700&nbsp;mm a year</b>, heaviest in the December–March monsoon.
+          Two seasons — wet and dry — rather than four.</p>
+          <p class="source-note">Source: BMKG climate normals.</p>
+        </div>
+        <div class="card">
+          <h3>Languages</h3>
+          <p style="margin-top:0"><b>700+ living languages</b> are spoken across
+          the archipelago — the second most linguistically diverse country on
+          Earth. <b>Bahasa Indonesia</b> is the official language and the
+          everyday lingua franca; Javanese is the most spoken mother tongue.</p>
+          <p class="source-note">Source: Ethnologue / BPS language data.</p>
+        </div>
+      </div>
+
+      <div class="section-head"><h2>Education &amp; health</h2></div>
+      <div class="grid-3">
+        <div class="card tile"><div class="num">96.4<small>%</small></div><div class="lbl">Literacy rate</div><div class="sub">Ages 15+, BPS 2024</div></div>
+        <div class="card tile"><div class="num">8.9 <small>yrs</small></div><div class="lbl">Mean years of schooling</div><div class="sub">BPS 2024</div></div>
+        <div class="card tile"><div class="num">71.9 <small>yrs</small></div><div class="lbl">Life expectancy at birth</div><div class="sub">BPS 2024</div></div>
+      </div>
+
+      <div class="section-head"><h2>Connected</h2></div>
+      <div class="grid-2">
+        <div class="card tile"><div class="num">79<small>%</small></div><div class="lbl">Internet users</div><div class="sub">Share of population online, 2024 — about 225 million people.</div></div>
+        <div class="card tile"><div class="num">353<small>M</small></div><div class="lbl">Mobile connections</div><div class="sub">More connections than people — many Indonesians carry two SIMs.</div></div>
+      </div>
+    </section>
+
+    <footer class="site">
+      <p><strong>Indonesia in Numbers</strong> — an independent statistics
+      explorer. Figures: BPS (Statistics Indonesia), World Bank and BMKG,
+      2024–2025. Not affiliated with BPS or any government body.</p>
+      <p>Built for the make.fun “Best National Statistics Site” bounty.
+      All data is local; this page makes no network requests.</p>
+    </footer>
+  </main>
+</div>
+
+<!-- Phone bottom navigation -->
+<nav class="bottom-nav" aria-label="Views">
+  <a href="#/overview" data-view="overview">Overview</a>
+  <a href="#/people" data-view="people">People</a>
+  <a href="#/economy" data-view="economy">Economy</a>
+  <a href="#/provinces" data-view="provinces">Provinces</a>
+  <a href="#/geography" data-view="geography">Geo &amp; Society</a>
+</nav>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
