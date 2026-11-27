@@ -95,15 +95,16 @@ writeFileSync(
 );
 
 // Post-write check: the dossier must list exactly the screenshots we
-// handed in, first by name as the cover. If the library ever disagreed with
-// the files on disk, fail here rather than shipping a mismatched dossier.
+// handed in, first by name as the cover (cover index 0). If the library
+// ever disagreed with the files on disk, fail here rather than shipping a
+// mismatched dossier.
 const dossier = JSON.parse(readFileSync(join(out, 'dossier.json'), 'utf8'));
-const listedShots = (dossier.screenshots ?? []).map((s) => s.name ?? s.file ?? s.path).filter(Boolean);
+const listedShots = (dossier.images ?? []).map((img) => img.name).filter(Boolean);
 if (listedShots.length !== shots.length) {
   fail(`dossier lists ${listedShots.length} screenshots but ${shots.length} were copied`);
 }
-if (listedShots[0] !== shots[0]) {
-  fail(`cover mismatch: dossier starts with ${listedShots[0]}, expected ${shots[0]}`);
+if (dossier.cover !== 0 || listedShots[0] !== shots[0]) {
+  fail(`cover mismatch: dossier cover is index ${dossier.cover} (${listedShots[0]}), expected ${shots[0]}`);
 }
 
 console.log(`dossier built: ${shots.length} screenshots (${shots.join(', ')}), ` +
